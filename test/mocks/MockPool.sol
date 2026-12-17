@@ -34,7 +34,8 @@ contract MockPool is IPancakeV3Pool {
     }
 
     function swap(address recipient, bool zeroForOne, int256 amountSpecified, uint160, bytes calldata data)
-        external
+        public
+        virtual
         returns (int256 amount0, int256 amount1)
     {
         uint256 goldAmount = uint256(amountSpecified < 0 ? -amountSpecified : amountSpecified) * fillBps / 10_000;
